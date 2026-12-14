@@ -1,0 +1,8 @@
+# Local reports and captures
+*.txt
+*.png
+*.log
+*.csv
+*.json
+*.pcap
+*.pcapng

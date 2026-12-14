@@ -1,0 +1,11 @@
+*.exe
+*.ico
+*.pdb
+*.sav
+*.bak
+*.zip
+*.png
+*.log
+test-*/
+bin/
+obj/

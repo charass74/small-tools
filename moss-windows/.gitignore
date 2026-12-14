@@ -1,0 +1,10 @@
+*.bak
+*.tmp
+*.lnk
+*.log
+*.py
+*.json
+venv/
+__pycache__/
+models/
+outputs/
