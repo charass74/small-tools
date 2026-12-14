@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.cab
+*.dll
+*.dmg
+*.app/
+*.json
+*.pem
+*.key
+.venv/
+node_modules/
+release/
+build/
+dist/
+reports/

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>NetScope · 网络体检</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<script src="/motion.js"></script>
+<script src="/profile.js" defer></script><script src="/latency.js" defer></script><script src="/app.js" defer></script></head><body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+<symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M6 8.5h11.5L14 5M18 15.5H6.5L10 19"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M8.6 8.6a4.8 4.8 0 0 0 0 6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.7 5.7a8.9 8.9 0 0 0 0 12.6M18.3 5.7a8.9 8.9 0 0 1 0 12.6"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/><path d="M7.7 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7.3"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2l8.6 15.3H3.4z"/><path d="M12 10v4.2M12 17v.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-streaks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="splash-iris" id="splash-iris"></div>
+  <div class="splash-stage">
+    <i class="splash-flash"></i>
+    <div class="splash-rings"><i></i><i></i><i></i></div>
+    <div class="splash-tile" id="splash-tile">
+      <svg viewBox="0 0 64 64" class="splash-mark"><defs><linearGradient id="sp-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6f62"/><stop offset="1" stop-color="#0d3f37"/></linearGradient></defs>
+        <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#sp-tile)"/>
+        <path class="splash-trace" d="M12 33h10l6-16 8 31 6-17h10" pathLength="1"/>
+        <path class="splash-pulse" d="M12 33h10l6-16 8 31 6-17h10" pathLength="1"/>
+        <circle class="splash-packet" r="2.7" opacity="0"><set attributeName="opacity" to="1" begin="0.32s"/><animateMotion dur="0.85s" begin="0.32s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".55 0 .25 1" path="M12 33h10l6-16 8 31 6-17h10"/><animate attributeName="opacity" from="1" to="0" begin="1.12s" dur="0.35s" fill="freeze"/></circle>
+      </svg>
+    </div>
+    <div class="splash-word" aria-hidden="true"><span>N</span><span>e</span><span>t</span><span>S</span><span>c</span><span>o</span><span>p</span><span>e</span></div>
+    <div class="splash-sub" id="splash-status">正在连接本机服务</div>
+  </div>
+</div>
+
+<div class="ambient" aria-hidden="true"><i class="aura a1"></i><i class="aura a2"></i><i class="aura a3"></i><i class="aura a4"></i><i class="ribbon"></i><i class="surge"></i><i class="lattice"></i><i class="grain"></i></div>
+
+<header class="topbar reveal d0">
+  <a class="brand" href="/" aria-label="回到网络体检主页"><img id="brand-mark" src="/mark.svg" width="34" height="34" alt=""><b>NetScope</b><span class="brand-sub">网络体检</span></a>
+  <div class="capsule" role="group" aria-label="本轮状态"><span class="orb" id="orb" aria-hidden="true"><i></i></span><span id="stage" aria-live="polite">正在连接本机服务</span><progress id="progress" max="20" value="0" aria-label="检测进度"></progress></div>
+  <div class="bar-end">
+    <button class="theme" id="theme-toggle" type="button" aria-label="切换浅色或深色外观" aria-pressed="false"><span class="theme-opt light"><svg class="ico"><use href="#i-sun"/></svg>浅色</span><span class="theme-opt dark"><svg class="ico"><use href="#i-moon"/></svg>深色</span></button>
+    <span class="service"><span class="live-dot" id="live-dot"></span><span id="service">连接本机</span></span>
+    <button class="icon-btn" id="quit" type="button" title="退出工具" aria-label="退出工具"><svg class="ico"><use href="#i-power"/></svg></button>
+  </div>
+</header>
+
+<nav class="rail reveal d0" aria-label="页面分区">
+  <span class="rail-glow" id="rail-glow" aria-hidden="true"></span>
+  <button type="button" data-jump="overview" aria-label="概览" class="on"><svg class="ico"><use href="#i-scope"/></svg><span>概览</span></button>
+  <button type="button" data-jump="profile-section" aria-label="IP 评分"><svg class="ico"><use href="#i-shield"/></svg><span>评分</span></button>
+  <button type="button" data-jump="latency-section" aria-label="城市延迟"><svg class="ico"><use href="#i-pulse"/></svg><span>延迟</span></button>
+  <button type="button" data-jump="platform-section" aria-label="平台入口"><svg class="ico"><use href="#i-apps"/></svg><span>平台</span></button>
+  <button type="button" data-jump="details-section" aria-label="站点明细"><svg class="ico"><use href="#i-list"/></svg><span>明细</span></button>
+  <button type="button" data-jump="report-section" aria-label="本轮报告"><svg class="ico"><use href="#i-download"/></svg><span>报告</span></button>
+</nav>
+
+<main class="wrap" id="main">
+<section class="hero glass reveal d1" id="overview" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title" class="shine">检查你的网络出口</h1>
+    <p class="lede">一次检测对照多个站点看到的公网 IP，同时核对 DNS 解析器、TCP 与 TLS、UDP 回包和常用平台入口。</p>
+    <div class="exit">
+      <span class="exit-label">公网出口 IP</span>
+      <strong id="metric-ip" class="exit-ip empty">—</strong>
+      <small id="sub-ip">等待站点回报地址</small>
+      <button class="btn btn-glass btn-small retry-ip" id="retry-ip" type="button" hidden><svg class="ico"><use href="#i-retry"/></svg>重试未取得的 IP</button>
+    </div>
+    <div class="hero-actions">
+      <span class="halo"><button class="btn btn-primary" id="start" type="button" disabled><span class="btn-orb"><svg class="ico"><use href="#i-play"/></svg></span><span id="start-label">开始检测</span></button></span>
+      <button class="btn btn-glass" id="cancel" type="button" hidden><svg class="ico"><use href="#i-stop"/></svg>停止本轮</button>
+    </div>
+  </div>
+  <div class="scope" id="scope">
+    <div class="scope-halo" aria-hidden="true"></div>
+    <div class="scope-sweep" aria-hidden="true"></div>
+    <div class="scope-burst" aria-hidden="true"></div>
+    <svg class="scope-svg" id="scope-svg" viewBox="0 0 320 320" role="img" aria-label="各项检测的完成情况"></svg>
+    <div class="scope-orbit o1" aria-hidden="true"><i></i><i></i></div><div class="scope-orbit o2" aria-hidden="true"><i></i></div>
+    <div class="scope-core"><span id="count" class="scope-count">0 / 20</span><span class="scope-state" id="scope-state">待开始</span></div>
+  </div>
+  <ul class="legend" aria-label="图例"><li><i class="sw ok"></i>通过</li><li><i class="sw partial"></i>部分通过</li><li><i class="sw fail"></i>未通过</li><li><i class="sw unknown"></i>未确认</li><li><i class="sw working"></i>检测中</li></ul>
+</section>
+
+<section class="metrics" aria-label="本轮概览">
+  <article class="metric reveal d2"><div class="metric-label"><span class="metric-icon"><svg class="ico"><use href="#i-globe"/></svg></span>DNS 解析器</div><strong id="metric-dns" class="metric-value">—</strong><small id="sub-dns">浏览器与系统分别抽样</small><div class="dots" data-group="dns" aria-hidden="true"></div></article>
+  <article class="metric reveal d2"><div class="metric-label"><span class="metric-icon"><svg class="ico"><use href="#i-link"/></svg></span>TCP 连通</div><strong id="metric-tcp" class="metric-value">—</strong><small id="sub-tcp">三个站点的 443 端口</small><div class="dots" data-group="tcp" aria-hidden="true"></div></article>
+  <article class="metric reveal d3"><div class="metric-label"><span class="metric-icon"><svg class="ico"><use href="#i-wave"/></svg></span>UDP 回包</div><strong id="metric-udp" class="metric-value">—</strong><small id="sub-udp">两个独立 STUN 服务</small><div class="dots" data-group="udp" aria-hidden="true"></div></article>
+</section>
+
+<section class="panel glass profile reveal d3" id="profile-section" aria-labelledby="profile-title">
+  <div class="panel-head"><div><h2 id="profile-title"><svg class="ico"><use href="#i-shield"/></svg>IP 评分与建议</h2><p id="profile-path">检测后可按出口地址分别查看。</p></div>
+    <div class="profile-pick"><label for="profile-ip">分析出口</label><select id="profile-ip" disabled><option>等待检测</option></select><button id="load-profile" class="btn btn-glass btn-small" type="button" hidden>分析此地址</button></div></div>
+  <div class="profile-grid">
+    <div class="score-box" id="score-box">
+      <div class="gauge-halo" aria-hidden="true"></div>
+      <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gauge-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" class="g0"/><stop offset="1" class="g1"/></linearGradient></defs>
+        <circle class="gauge-track" cx="100" cy="100" r="82" pathLength="100"/><circle class="gauge-range" id="gauge-range" cx="100" cy="100" r="82" pathLength="100"/><circle class="gauge-arc" id="gauge-arc" cx="100" cy="100" r="82" pathLength="100"/></svg>
+      <div class="score-core"><span id="grade-label">出口参考分</span><div class="grade-line"><strong id="grade">—</strong><small>/ 100</small></div><p id="grade-note">等待公网地址</p></div>
+    </div>
+    <div class="identity">
+      <div><span>地理位置</span><strong id="ip-place">—</strong><small id="ip-place-note"></small></div>
+      <div><span>自治系统与运营商</span><strong id="ip-as">—</strong><small id="ip-as-note"></small></div>
+      <div><span>网络类型</span><strong id="ip-kind">—</strong><small id="ip-kind-note"></small></div>
+    </div>
+  </div>
+  <div id="profile-analysis" hidden><div id="profile-alert"></div><ul id="ip-advice"></ul><details id="score-detail"><summary>评分明细与来源</summary><div id="score-parts"></div><div id="ip-evidence"></div></details></div>
+</section>
+
+<section class="panel glass latency-panel reveal d4" id="latency-section" aria-labelledby="latency-title">
+  <div class="panel-head"><div><h2 id="latency-title"><svg class="ico"><use href="#i-pulse"/></svg>城市 Ping 延迟</h2><p>每个测点取 3 次样本，显示往返延迟中位数和成功次数。</p></div><span id="latency-state" class="tag neutral" role="status">待测量</span></div>
+  <div class="latency-controls">
+    <div class="ctl"><h3>本机到城市</h3><div class="latency-actions">
+      <select id="latency-family" aria-label="本机测量使用的 IP 版本"><option value="4" selected>IPv4</option><option value="6">IPv6</option></select>
+      <button class="btn btn-primary btn-small" id="latency-local" type="button" disabled>测本机延迟</button><button class="btn btn-glass btn-small" id="stop-local" type="button" hidden>停止本机测量</button></div>
+      <p>分流时本机出口可能与右侧所选 IP 不同。TUN 可能代答 ICMP 或提前确认 TCP，可对照通过证书校验的 TLS 握手耗时。</p></div>
+    <div class="ctl"><h3>城市探针回测出口 IP</h3><div class="latency-actions">
+      <select id="latency-ip" aria-label="城市探针要回测的出口 IP" disabled><option>等待检测出口 IP</option></select>
+      <button class="btn btn-glass btn-small" id="latency-remote" type="button" disabled>回测所选 IP</button><button class="btn btn-glass btn-small" id="stop-remote" type="button" hidden>停止等待回测</button></div>
+      <p>回测前会请你确认：所选地址将提交给 <a href="https://globalping.io/" target="_blank" rel="noopener noreferrer">Globalping</a>，并生成可公开查询的测量记录。</p></div>
+  </div>
+  <div class="latency-table-wrap"><table class="latency-table"><thead><tr><th scope="col">城市与本机目标</th><th scope="col">本机 ICMP</th><th scope="col">本机 TCP 443</th><th scope="col">探针 ICMP 回测</th></tr></thead><tbody id="latency-rows"></tbody></table></div>
+  <p id="latency-note" class="latency-foot" aria-live="polite"></p>
+</section>
+
+<section class="panel glass platform-panel reveal d5" id="platform-section" aria-labelledby="platform-title"><div class="panel-head"><div><h2 id="platform-title"><svg class="ico"><use href="#i-apps"/></svg>X 与 TikTok 能否访问</h2><p id="platform-route">分别实测本机和浏览器的网页入口。分流时出口可能不同，账号登录和 App 功能需在平台内确认。</p></div></div><div id="platform-cards"></div></section>
+
+<div class="columns" id="details-section"><section class="panel glass results reveal d6"><div class="panel-head"><div><h2><svg class="ico"><use href="#i-list"/></svg>站点明细</h2><p>按检测类型查看每条路径。</p></div><span class="tag neutral" id="site-count">20 项</span></div>
+<div class="tabs" role="tablist" aria-label="检测类型"><span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span><button id="tab-ip" role="tab" aria-selected="true" aria-controls="table-panel" data-tab="ip" type="button">出口 IP</button><button id="tab-dns" role="tab" aria-selected="false" aria-controls="table-panel" data-tab="dns" type="button">DNS</button><button id="tab-tcp" role="tab" aria-selected="false" aria-controls="table-panel" data-tab="tcp" type="button">TCP / TLS</button><button id="tab-udp" role="tab" aria-selected="false" aria-controls="table-panel" data-tab="udp" type="button">UDP</button><button id="tab-platform" role="tab" aria-selected="false" aria-controls="table-panel" data-tab="platform" type="button">平台</button></div>
+<div id="table-panel" role="tabpanel" aria-labelledby="tab-ip"><div id="rows" class="rows"></div><p id="tab-note" class="tab-note"></p></div></section>
+<aside><section class="panel glass interpretation reveal d6"><div class="side-title"><span class="square-icon"><svg class="ico"><use href="#i-globe"/></svg></span><h2>DNS 泄漏判断</h2></div><div id="dns-state" class="headline">等待采样</div><p id="dns-note">开始后会列出权威服务器实际看到的解析器。</p><details id="policy-box"><summary>设置预期 DNS 范围</summary><label for="policy">允许的递归解析器出口 IP 或 CIDR</label><textarea id="policy" rows="2" placeholder="每行或逗号分隔，可留空" maxlength="1800" spellcheck="false"></textarea><p class="hint">填写 DNS 服务商公布的递归出口范围。设备里配置的 DNS 接入地址可能与出口不同。</p><button class="btn btn-glass btn-small" id="apply" type="button" disabled>应用范围</button><span id="policy-msg" aria-live="polite"></span></details></section>
+<section class="panel glass path reveal d7"><div class="side-title"><span class="square-icon"><svg class="ico"><use href="#i-route"/></svg></span><h2>出口对照</h2></div><p id="path-note">这里会对照网页和 UDP 的同地址族出口，帮助定位分流差异。</p></section>
+</aside></div>
+
+<section class="panel glass report reveal d7" id="report-section"><div><h2><svg class="ico"><use href="#i-download"/></svg>本轮报告</h2><p>导出内容包含已分析出口的评分、来源、建议与各站实测结果。</p></div><div class="report-actions"><button id="copy" class="btn btn-glass" type="button" disabled><svg class="ico"><use href="#i-copy"/></svg>复制摘要</button><button id="save" class="btn btn-glass" type="button" disabled><svg class="ico"><use href="#i-download"/></svg>导出 JSON</button></div></section>
+
+<footer class="reveal d7"><span>开始后会向归属数据源查询本轮出口 IP，风险名单下载到本机比对。</span><span class="wordmark" id="wordmark">NetScope 1.4.0</span></footer>
+</main>
+
+<div id="notice" class="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="confirm" hidden><div class="modal-scrim" id="confirm-scrim"></div>
+  <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <span class="modal-icon"><svg class="ico"><use href="#i-globe"/></svg></span>
+    <h2 id="confirm-title">提交出口 IP 给 Globalping？</h2>
+    <p id="confirm-text">五座城市的公共探针会向这个地址发送 ICMP，测量记录可以被公开查询。</p>
+    <strong class="modal-ip" id="confirm-ip">—</strong>
+    <div class="modal-actions"><button class="btn btn-glass" id="confirm-cancel" type="button">取消</button><button class="btn btn-primary" id="confirm-ok" type="button">提交并回测</button></div>
+  </div>
+</div>
+</body></html>
